@@ -517,37 +517,8 @@ The JobTrack application should now be running.
 
 ## Screenshots
 
-### 1. Dashboard
+<img width="1902" height="913" alt="image" src="https://github.com/user-attachments/assets/6f4c8676-14fd-4a7f-8944-9c4e1e259854" />
 
-Displays live application statistics, pipeline breakdown, and recent applications.
-
-![Dashboard](docs/screenshots/dashboard.png)
-
-### 2. Applications Table
-
-Displays all job applications with search, filtering, and action options.
-
-![Applications Table](docs/screenshots/applications.png)
-
-### 3. Add Application Form
-
-Displays the application form with input validation.
-
-![Add Application](docs/screenshots/add-application.png)
-
-### 4. Application Details Modal
-
-Displays complete application information, including job description, URL, and notes.
-
-![Application Details](docs/screenshots/application-details-modal.png)
-
-### 5. Delete Confirmation Modal
-
-Displays a confirmation dialog before deleting an application.
-
-![Delete Confirmation](docs/screenshots/delete-confirmation-modal.png)
-
----
 
 ## Testing Information
 

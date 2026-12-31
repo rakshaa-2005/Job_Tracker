@@ -453,7 +453,8 @@ http://localhost:5173
 
 ## 12. Screenshots
 
-![Uploading image.png…]()
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/78833d00-d3b2-49d0-a6a9-c1e3912c6568" />
+
 *
 
 ## 13. Testing Information

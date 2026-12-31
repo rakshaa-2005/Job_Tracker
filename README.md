@@ -1,66 +1,142 @@
-# JobTrack — Job Application Tracker (MERN Stack)
+# JobTrack – Job Application Tracker
 
-A full-stack, beginner-friendly **Job Application Tracker** built with **MongoDB, Express.js, React.js, and Node.js**. Track every job application in one organized workspace with live dashboard statistics, dynamic search, status filtering, form validation, detail views, and confirmation-protected deletion.
+A full-stack, beginner-friendly **Job Application Tracker** built using the **MERN Stack (MongoDB, Express.js, React.js, and Node.js)**.
+
+JobTrack helps job seekers manage all their job applications in one organized workspace with live dashboard statistics, dynamic search, status filtering, form validation, application details, and confirmation-protected deletion.
 
 ---
 
 ## Table of Contents
 
-- [Project Description](#project-description)
-- [Problem Statement](#problem-statement)
-- [Features](#features)
-- [Technologies Used](#technologies-used)
-- [Project Folder Structure](#project-folder-structure)
-- [Application Architecture](#application-architecture)
-- [MongoDB Database Structure](#mongodb-database-structure)
-- [API Endpoint Documentation](#api-endpoint-documentation)
-- [Installation Instructions](#installation-instructions)
-- [Environment Variable Configuration](#environment-variable-configuration)
-- [Running the Application](#running-the-application)
-- [Screenshots](#screenshots)
-- [Testing Information](#testing-information)
-- [Known Limitations](#known-limitations)
-- [Code0 AI Development Experience](#code0-ai-development-experience)
+1. [Project Description](#project-description)
+2. [Problem Statement](#problem-statement)
+3. [Features](#features)
+4. [Technologies Used](#technologies-used)
+5. [Project Folder Structure](#project-folder-structure)
+6. [Application Architecture](#application-architecture)
+7. [MongoDB Database Structure](#mongodb-database-structure)
+8. [API Endpoint Documentation](#api-endpoint-documentation)
+9. [Installation Instructions](#installation-instructions)
+10. [Environment Variable Configuration](#environment-variable-configuration)
+11. [Running the Application](#running-the-application)
+12. [Screenshots](#screenshots)
+13. [Testing Information](#testing-information)
+14. [Known Limitations](#known-limitations)
+15. [Code0 AI Development Experience](#code0-ai-development-experience)
 
 ---
 
 ## Project Description
 
-**JobTrack** gives job seekers a clean, responsive dashboard to record, monitor, and update their job applications from initial submission through interview scheduling and final outcome. All records and dashboard statistics are fetched dynamically from **MongoDB** through a validated **Express.js REST API** — with no hardcoded mock data.
+**JobTrack** provides a clean and responsive dashboard to record, monitor, and update job applications from initial submission through interview scheduling and final outcomes.
+
+All application records and dashboard statistics are fetched dynamically from **MongoDB** through a validated **Express.js REST API**, without using hardcoded mock data.
 
 ---
 
 ## Problem Statement
 
-Job seekers applying across multiple portals (company career pages, LinkedIn, referrals, job boards) often scatter application details across spreadsheets, notes apps, and email threads. This makes it hard to remember which roles were applied for, when interviews are scheduled, what notes were taken during recruiter calls, and how the overall pipeline is performing.
+Job seekers applying through multiple platforms, such as company career pages, LinkedIn, referrals, and job portals, often maintain application details across different spreadsheets, notes applications, and email conversations.
 
-JobTrack solves this by centralizing every application in a single database-backed web application with instant search, status filtering, and real-time pipeline counts.
+This makes it difficult to:
+
+- Keep track of submitted applications.
+- Remember interview schedules.
+- Monitor application statuses.
+- Maintain recruiter communication notes.
+- Understand the overall job application progress.
+
+JobTrack solves this problem by centralizing application information in a single database-backed web application with dynamic search, status filtering, and live dashboard statistics.
 
 ---
 
 ## Features
 
-- **Dynamic Dashboard**: Displays 6 live statistics calculated via MongoDB aggregation (`Total Applications`, `Applied`, `In Progress`, `Interviews Scheduled`, `Selected`, `Rejected`), a visual pipeline breakdown bar, and the 5 most recently dated applications. Clicking any stat card jumps straight to the filtered Applications view.
-- **Add Job Application**: Dedicated form with client-side and server-side validation for required fields, URL format checks, and character limits.
-- **View Applications**: Clean, responsive table displaying company name, job role, location, application date, semantic status badge, and quick action icons (`View`, `Edit`, `Delete`).
-- **Application Detail Modal**: Opens the full record including job description, clickable posting URL, notes, application date, and last updated timestamp.
-- **Edit Application**: Retrieves existing data from MongoDB via `GET /api/applications/:id`, pre-populates the shared form component, and saves changes via `PUT /api/applications/:id`.
-- **Delete with Confirmation**: Opens a custom confirmation modal before issuing `DELETE /api/applications/:id`, preventing accidental removals.
-- **Dynamic Search**: Debounced search (250 ms) that queries MongoDB by **company name** or **job role** (case-insensitive, regex-escaped for safety).
-- **Status Filtering**: Filter dropdown covering `All Applications`, `Applied`, `In Progress`, `Interview Scheduled`, `Selected`, and `Rejected`, synchronized with URL query parameters.
-- **Resilient Error Handling & Feedback**: Loading spinners, clear empty states (separating "no applications yet" from "no matching search results"), inline validation messages, retry banners on API failures, and auto-dismissing bottom-right success/error toast notifications.
-- **Responsive Design**: Collapsible dark slate-navy sidebar drawer on mobile and fluid layouts for desktop, tablet, and phone screens.
+### 1. Dynamic Dashboard
+- Displays six live statistics calculated using MongoDB aggregation:
+  - Total Applications
+  - Applied
+  - In Progress
+  - Interviews Scheduled
+  - Selected
+  - Rejected
+- Displays a visual application pipeline breakdown.
+- Shows the five most recently dated applications.
+- Clicking a statistic card navigates to the corresponding filtered applications view.
+
+### 2. Add Job Application
+- Dedicated form to add new job applications.
+- Client-side and server-side validation.
+- Validates required fields, URL formats, and character limits.
+
+### 3. View Applications
+- Responsive table displaying:
+  - Company Name
+  - Job Role
+  - Location
+  - Application Date
+  - Application Status
+  - Available Actions (View, Edit, Delete)
+
+### 4. Application Details Modal
+- Displays complete application information.
+- Includes job description, clickable job posting URL, personal notes, application date, and last updated timestamp.
+
+### 5. Edit Application
+- Retrieves existing application details from MongoDB.
+- Automatically populates the shared application form.
+- Saves updates using the `PUT /api/applications/:id` endpoint.
+
+### 6. Delete with Confirmation
+- Displays a confirmation modal before deleting an application.
+- Prevents accidental deletion.
+- Deletes the record from MongoDB after confirmation.
+
+### 7. Dynamic Search
+- Debounced search with a 250 ms delay.
+- Searches by company name or job role.
+- Supports case-insensitive matching.
+- Uses regex escaping for safer search queries.
+
+### 8. Status Filtering
+Supports filtering applications by:
+
+- All Applications
+- Applied
+- In Progress
+- Interview Scheduled
+- Selected
+- Rejected
+
+Filters are synchronized with URL query parameters.
+
+### 9. Error Handling and Feedback
+- Loading indicators.
+- Clear empty states for applications and search results.
+- Inline form validation messages.
+- Retry messages for API failures.
+- Auto-dismissing success and error toast notifications.
+
+### 10. Responsive Design
+- Responsive layouts for desktop, tablet, and mobile.
+- Collapsible dark slate-navy sidebar drawer on mobile devices.
 
 ---
 
 ## Technologies Used
 
 | Layer | Technology |
-| --- | --- |
-| **Frontend** | React.js 18, Vite 6, JavaScript (ES6+), HTML5, Vanilla CSS, Axios, React Router 7 |
-| **Backend** | Node.js, Express.js 4, CORS, dotenv |
-| **Database** | MongoDB 7, Mongoose 8 |
-| **Tools** | Visual Studio Code, Git & GitHub, Docker (optional local MongoDB), Code0 VS Code Extension |
+|---|---|
+| Frontend | React.js 18, Vite 6, JavaScript (ES6+), HTML5, CSS |
+| Routing | React Router 7 |
+| HTTP Client | Axios |
+| Backend | Node.js, Express.js 4 |
+| Database | MongoDB 7, Mongoose 8 |
+| Environment Management | dotenv |
+| API Configuration | CORS |
+| Development Tools | Visual Studio Code, Git, GitHub |
+| Optional Database Setup | Docker |
+| AI Development Tool | Code0 VS Code Extension |
 
 ---
 
@@ -68,54 +144,74 @@ JobTrack solves this by centralizing every application in a single database-back
 
 ```text
 job-application-tracker/
+│
 ├── backend/
 │   ├── config/
-│   │   └── db.js                      # Mongoose MongoDB connection handler
+│   │   └── db.js
+│   │
 │   ├── controllers/
-│   │   └── applicationController.js   # Business logic & MongoDB aggregation
+│   │   └── applicationController.js
+│   │
 │   ├── middleware/
-│   │   ├── errorHandler.js            # 404 & centralized error middleware
-│   │   └── validateApplication.js     # ObjectId & request body validation
+│   │   ├── errorHandler.js
+│   │   └── validateApplication.js
+│   │
 │   ├── models/
-│   │   └── Application.js             # Mongoose schema -> "applications" collection
+│   │   └── Application.js
+│   │
 │   ├── routes/
-│   │   └── applicationRoutes.js       # Express REST routes (/stats registered before /:id)
-│   ├── .env.example                   # Sample backend environment variables
+│   │   └── applicationRoutes.js
+│   │
+│   ├── .env.example
 │   ├── package.json
-│   └── server.js                      # Express app entry point
+│   └── server.js
+│
 ├── frontend/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── ApplicationForm.jsx    # Shared form for Add & Edit pages
-│   │   │   ├── ApplicationModal.jsx   # Read-only detail view modal
-│   │   │   ├── ApplicationTable.jsx   # Reusable table + empty state
-│   │   │   ├── ConfirmModal.jsx       # Reusable delete confirmation dialog
-│   │   │   ├── Loader.jsx             # Accessible loading spinner
-│   │   │   ├── Notification.jsx       # Auto-dismissing toast notification
-│   │   │   ├── Sidebar.jsx            # Responsive navigation sidebar
-│   │   │   ├── StatCard.jsx           # Clickable dashboard KPI card
-│   │   │   └── StatusBadge.jsx        # Semantic status pill badge
+│   │   │   ├── ApplicationForm.jsx
+│   │   │   ├── ApplicationModal.jsx
+│   │   │   ├── ApplicationTable.jsx
+│   │   │   ├── ConfirmModal.jsx
+│   │   │   ├── Loader.jsx
+│   │   │   ├── Notification.jsx
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── StatCard.jsx
+│   │   │   └── StatusBadge.jsx
+│   │   │
 │   │   ├── pages/
 │   │   │   ├── AddApplicationPage.jsx
 │   │   │   ├── ApplicationsPage.jsx
 │   │   │   ├── DashboardPage.jsx
 │   │   │   └── EditApplicationPage.jsx
+│   │   │
 │   │   ├── services/
-│   │   │   └── applicationService.js  # Axios client & API methods
+│   │   │   └── applicationService.js
+│   │   │
 │   │   ├── styles/
-│   │   │   └── index.css              # Vanilla CSS design system & responsive rules
+│   │   │   └── index.css
+│   │   │
 │   │   ├── utils/
-│   │   │   └── constants.js           # Allowed statuses & date formatting helpers
-│   │   ├── App.jsx                    # React Router routes & layout shell
-│   │   └── main.jsx                   # React DOM root
-│   ├── .env.example                   # Sample frontend environment variables
+│   │   │   └── constants.js
+│   │   │
+│   │   ├── App.jsx
+│   │   └── main.jsx
+│   │
+│   ├── .env.example
 │   ├── index.html
 │   ├── package.json
-│   └── vite.config.js                 # Dev server & /api proxy to backend
+│   └── vite.config.js
+│
 ├── docs/
-│   └── screenshots/                   # Verified application screenshots
+│   └── screenshots/
+│       ├── dashboard.png
+│       ├── applications.png
+│       ├── add-application.png
+│       ├── application-details-modal.png
+│       └── delete-confirmation-modal.png
+│
 ├── .gitignore
-├── docker-compose.yml                 # Optional local MongoDB 7 setup
+├── docker-compose.yml
 └── README.md
 ```
 
@@ -123,76 +219,137 @@ job-application-tracker/
 
 ## Application Architecture
 
+The application follows a three-layer MERN architecture.
+
 ```text
-┌───────────────────────────┐        HTTP / JSON (Axios)       ┌──────────────────────────────┐
-│     React.js Frontend     │  ─────────────────────────────▶  │     Express.js REST API      │
-│  (Vite dev server :5173)  │   /api proxied to :5000 locally  │         (Port :5000)         │
-│                           │  ◀─────────────────────────────  │                              │
-│  Pages -> Components ->   │                                  │  Routes -> Validation ->     │
-│  applicationService.js    │                                  │  Controllers -> ErrorHandler │
-└───────────────────────────┘                                  └──────────────┬───────────────┘
-                                                                              │
-                                                                         Mongoose ODM
-                                                                              │
-                                                                              ▼
-                                                               ┌──────────────────────────────┐
-                                                               │       MongoDB Database       │
-                                                               │   Collection: applications   │
-                                                               └──────────────────────────────┘
+       React.js Frontend
+       (Vite :5173)
+              |
+              | HTTP / JSON (Axios)
+              |
+              v
+       Express.js REST API
+          (Port :5000)
+              |
+              v
+       Routes and Middleware
+              |
+              v
+       Controllers
+              |
+              v
+        Mongoose ODM
+              |
+              v
+       MongoDB Database
+       (job_tracker)
+              |
+              v
+       applications Collection
 ```
 
-- **Why `/stats` is defined before `/:id`**: In `backend/routes/applicationRoutes.js`, `router.get('/stats', ...)` is declared before `router.route('/:id')`. Otherwise, Express would match `"stats"` as an `:id` parameter and fail ObjectId validation.
-- **Dev proxy for local simplicity**: `frontend/vite.config.js` proxies `/api` requests from `http://localhost:5173` (or `http://127.0.0.1:5173`) to `http://127.0.0.1:5000`, keeping local requests same-origin while backend CORS remains properly configured with trailing-slash normalization for separate deployments.
+### Architecture Explanation
+
+- **Frontend:** React handles the user interface, navigation, forms, and application data presentation.
+- **Backend:** Express.js handles API requests, validation, business logic, and error handling.
+- **Database:** MongoDB stores application records, while Mongoose manages database operations.
+
+### Important Implementation Details
+
+**1. Route Ordering**
+
+The `/stats` route is registered before the `/:id` route in `applicationRoutes.js`.
+
+This prevents Express from interpreting `"stats"` as an application ID.
+
+**2. Vite Development Proxy**
+
+The frontend Vite configuration proxies `/api` requests to the backend running on port `5000`.
+
+This allows frontend requests to use the same origin during local development.
 
 ---
 
 ## MongoDB Database Structure
 
-- **Database**: `job_tracker` (configurable via `MONGO_URI`)
-- **Collection**: `applications`
+- **Database Name:** `job_tracker`
+- **Collection Name:** `applications`
 
-| Field | Type | Required | Default | Constraints / Notes |
-| --- | --- | --- | --- | --- |
-| `_id` | `ObjectId` | Auto | Generated | MongoDB primary key |
-| `companyName` | `String` | Yes | — | Trimmed, max 120 chars |
-| `jobRole` | `String` | Yes | — | Trimmed, max 120 chars |
-| `location` | `String` | No | `"Not specified"` | Trimmed, max 120 chars |
-| `applicationDate` | `Date` | Yes | `Date.now` | Stored as ISO Date |
-| `status` | `String` | Yes | `"Applied"` | Enum: `Applied`, `In Progress`, `Interview Scheduled`, `Selected`, `Rejected` |
-| `jobDescription` | `String` | No | `""` | Trimmed, max 5000 chars |
-| `jobUrl` | `String` | No | `""` | Validated `http://` or `https://` URL when provided |
-| `notes` | `String` | No | `""` | Trimmed, max 3000 chars |
-| `createdAt` | `Date` | Auto | Managed | Added by Mongoose `timestamps: true` |
-| `updatedAt` | `Date` | Auto | Managed | Updated automatically on save/update |
+### Application Schema
 
-Indexes are created on `{ companyName: 1, jobRole: 1 }`, `{ status: 1 }`, and `{ applicationDate: -1 }`.
+| Field | Data Type | Required | Default / Constraints |
+|---|---|---|---|
+| `_id` | ObjectId | Auto | MongoDB-generated ID |
+| `companyName` | String | Yes | Trimmed, maximum 120 characters |
+| `jobRole` | String | Yes | Trimmed, maximum 120 characters |
+| `location` | String | No | `Not specified` |
+| `applicationDate` | Date | Yes | `Date.now` |
+| `status` | String | Yes | `Applied` |
+| `jobDescription` | String | No | Maximum 5000 characters |
+| `jobUrl` | String | No | Valid HTTP/HTTPS URL |
+| `notes` | String | No | Maximum 3000 characters |
+| `createdAt` | Date | Auto | Managed by Mongoose |
+| `updatedAt` | Date | Auto | Managed by Mongoose |
+
+### Allowed Application Statuses
+
+- Applied
+- In Progress
+- Interview Scheduled
+- Selected
+- Rejected
+
+### Database Indexes
+
+The following indexes are configured:
+
+- `{ companyName: 1, jobRole: 1 }`
+- `{ status: 1 }`
+- `{ applicationDate: -1 }`
 
 ---
 
 ## API Endpoint Documentation
 
-Base URL: `http://localhost:5000/api`
+**Base URL:** `http://localhost:5000/api`
 
-| Method | Endpoint | Description | Success Status |
-| --- | --- | --- | --- |
-| `GET` | `/api/health` | Check if API server is running | `200 OK` |
-| `GET` | `/api/applications/stats` | Get dynamic dashboard counts via MongoDB aggregation | `200 OK` |
-| `GET` | `/api/applications` | Get all applications (supports `?search=` and `?status=`) | `200 OK` |
-| `GET` | `/api/applications/:id` | Get a single application by MongoDB ObjectId | `200 OK` |
-| `POST` | `/api/applications` | Create a new job application | `201 Created` |
-| `PUT` | `/api/applications/:id` | Update an existing job application | `200 OK` |
-| `DELETE` | `/api/applications/:id` | Delete a job application | `200 OK` |
+| HTTP Method | Endpoint | Description | Status |
+|---|---|---|---|
+| GET | `/api/health` | Check API server status | 200 |
+| GET | `/api/applications/stats` | Retrieve dashboard statistics | 200 |
+| GET | `/api/applications` | Retrieve all applications | 200 |
+| GET | `/api/applications/:id` | Retrieve a single application | 200 |
+| POST | `/api/applications` | Create a new application | 201 |
+| PUT | `/api/applications/:id` | Update an application | 200 |
+| DELETE | `/api/applications/:id` | Delete an application | 200 |
+
+### Query Parameters
+
+The applications endpoint supports:
+
+- `search` – Search by company name or job role.
+- `status` – Filter applications by status.
+
+Example:
+
+```http
+GET /api/applications?search=razorpay
+GET /api/applications?status=Interview%20Scheduled
+```
 
 ### Error Status Codes
 
-- `400 Bad Request`: Empty/invalid form fields (includes field-level `errors` map), malformed JSON, invalid status filter, or invalid MongoDB ObjectId format.
-- `403 Forbidden`: Request blocked by CORS policy.
-- `404 Not Found`: Application ID does not exist or route does not exist.
-- `500 Internal Server Error`: Unexpected server/database error (internal stack traces are not exposed to clients).
+| Status Code | Description |
+|---|---|
+| 400 | Invalid input, validation failure, malformed JSON, or invalid ObjectId |
+| 403 | Request blocked by CORS policy |
+| 404 | Application or API route not found |
+| 500 | Unexpected server or database error |
 
-### Sample Responses
+### Sample API Responses
 
-**`GET /api/applications/stats`**
+**1. GET /api/applications/stats**
+
 ```json
 {
   "success": true,
@@ -208,7 +365,8 @@ Base URL: `http://localhost:5000/api`
 }
 ```
 
-**`POST /api/applications` (Request Body)**
+**2. POST /api/applications – Request Body**
+
 ```json
 {
   "companyName": "Razorpay",
@@ -222,7 +380,8 @@ Base URL: `http://localhost:5000/api`
 }
 ```
 
-**`POST /api/applications` (400 Validation Error)**
+**3. POST /api/applications – Validation Error**
+
 ```json
 {
   "success": false,
@@ -240,27 +399,33 @@ Base URL: `http://localhost:5000/api`
 
 ### Prerequisites
 
-- **Node.js** (v18+ recommended) and **npm**
-- **MongoDB** (choose one: local MongoDB Community Server, MongoDB Atlas cloud URI, or Docker)
+Before running the application, ensure you have installed:
 
-### 1. Clone the repository
+- Node.js (v18 or above recommended)
+- npm
+- MongoDB (MongoDB Atlas, local MongoDB Community Server, or Docker)
+- Visual Studio Code
+
+### Step 1: Clone the Repository
 
 ```bash
-git clone <your-github-repo-url>
+git clone <your-github-repository-url>
 cd job-application-tracker
 ```
 
-### 2. Install backend dependencies
+### Step 2: Install Backend Dependencies
 
 ```bash
 cd backend
 npm install
 ```
 
-### 3. Install frontend dependencies
+### Step 3: Install Frontend Dependencies
+
+Open another terminal or return to the project root:
 
 ```bash
-cd ../frontend
+cd frontend
 npm install
 ```
 
@@ -268,9 +433,11 @@ npm install
 
 ## Environment Variable Configuration
 
-### Backend (`backend/.env`)
+### Backend Configuration
 
-Copy `backend/.env.example` to `backend/.env` and update values for your environment:
+Create a `.env` file inside the `backend` folder.
+
+Copy the following configuration:
 
 ```env
 PORT=5000
@@ -279,46 +446,55 @@ CLIENT_URL=http://localhost:5173,http://127.0.0.1:5173
 NODE_ENV=development
 ```
 
-> Never commit your `.env` file or real MongoDB Atlas credentials to GitHub. `.env` is already excluded via `.gitignore`.
+If using MongoDB Atlas, replace `MONGO_URI` with your MongoDB Atlas connection string.
 
-### Frontend (`frontend/.env`)
+### Frontend Configuration
 
-Copy `frontend/.env.example` to `frontend/.env`:
+Create a `.env` file inside the `frontend` folder.
 
 ```env
 VITE_API_BASE_URL=/api
 ```
 
-In production (when frontend and backend are hosted on separate domains), set `VITE_API_BASE_URL` to your deployed backend URL (e.g., `https://your-api.example.com/api`) and include your frontend domain in the backend's `CLIENT_URL`.
+**Important:** Never upload your actual `.env` files or MongoDB credentials to GitHub. Keep environment files excluded through `.gitignore`.
 
 ---
 
 ## Running the Application
 
-### 1. Start MongoDB
+### Step 1: Start MongoDB
 
-If using Docker (recommended for quick local setup):
+If using Docker:
 
 ```bash
 docker compose up -d
 ```
 
-Alternatively, start your locally installed `mongod` service or use a MongoDB Atlas connection string in `backend/.env`.
+Alternatively, start your local MongoDB service or configure MongoDB Atlas in the backend `.env` file.
 
-### 2. Start the Backend Server
+### Step 2: Start the Backend Server
+
+Open a terminal:
 
 ```bash
 cd backend
-npm run dev    # Uses nodemon for auto-restart (or "npm start" for production)
+npm run dev
+```
+
+For production mode:
+
+```bash
+npm start
 ```
 
 Expected output:
+
 ```text
 MongoDB connected: 127.0.0.1/job_tracker
 Server running on http://localhost:5000 (development)
 ```
 
-### 3. Start the Frontend Dev Server
+### Step 3: Start the Frontend Server
 
 Open a second terminal:
 
@@ -327,85 +503,132 @@ cd frontend
 npm run dev
 ```
 
-Open **`http://localhost:5173`** in your browser.
+### Step 4: Open the Application
+
+Visit the following URL in your browser:
+
+```text
+http://localhost:5173
+```
+
+The JobTrack application should now be running.
 
 ---
 
 ## Screenshots
 
-### Dashboard
-![Dashboard showing live MongoDB statistics, pipeline breakdown bar, and recent applications](docs/screenshots/dashboard.png)
+### 1. Dashboard
 
-### Applications Table
-![Applications page with dynamic search bar, status filter dropdown, and action icons](docs/screenshots/applications.png)
+Displays live application statistics, pipeline breakdown, and recent applications.
 
-### Add Application Form (with Validation)
-![Add Application form showing inline client-side validation feedback](docs/screenshots/add-application.png)
+![Dashboard](docs/screenshots/dashboard.png)
 
-### Application Details Modal
-![Application details modal showing full job description, URL, and personal notes](docs/screenshots/application-details-modal.png)
+### 2. Applications Table
 
-### Delete Confirmation Modal
-![Delete confirmation dialog protecting against accidental deletion](docs/screenshots/delete-confirmation-modal.png)
+Displays all job applications with search, filtering, and action options.
+
+![Applications Table](docs/screenshots/applications.png)
+
+### 3. Add Application Form
+
+Displays the application form with input validation.
+
+![Add Application](docs/screenshots/add-application.png)
+
+### 4. Application Details Modal
+
+Displays complete application information, including job description, URL, and notes.
+
+![Application Details](docs/screenshots/application-details-modal.png)
+
+### 5. Delete Confirmation Modal
+
+Displays a confirmation dialog before deleting an application.
+
+![Delete Confirmation](docs/screenshots/delete-confirmation-modal.png)
 
 ---
 
 ## Testing Information
 
-### Backend API & Database Verification
+### Backend API and Database Verification
 
-All 15 automated API test checks passed against live MongoDB 7 (`job_tracker.applications`):
+All **15 automated API test checks** passed against MongoDB 7 using the `job_tracker.applications` collection.
 
-| # | Test Case | Expected | Result |
-| --- | --- | --- | --- |
-| 1 | `GET /api/health` | `200 OK` | Pass |
-| 2 | `GET /api/applications/stats` (empty DB) | `200 OK`, all counts `0` | Pass |
-| 3 | `POST /api/applications` with invalid fields | `400 Bad Request` + field `errors` | Pass |
-| 4 | Invalid ObjectId on `GET`, `PUT`, `DELETE` | `400 Bad Request` | Pass |
-| 5 | Nonexistent valid ObjectId on `GET`, `PUT`, `DELETE` | `404 Not Found` | Pass |
-| 6 | `POST /api/applications` (6 records across all statuses) | `201 Created` | Pass |
-| 7 | `GET /api/applications` | `200 OK`, count `6` | Pass |
-| 8 | `GET /api/applications/:id` | `200 OK`, exact matching record | Pass |
-| 9 | Dynamic search (`?search=razorpay`, `?search=MERN`, empty) | `200 OK`, filtered count (`1`, `1`, `0`) | Pass |
-| 10 | Status filter (`?status=Interview Scheduled`, invalid status) | `200 OK` (`1`), `400 Bad Request` | Pass |
-| 11 | `PUT /api/applications/:id` | `200 OK`, updated fields persisted | Pass |
-| 12 | `DELETE /api/applications/:id` + confirm `GET` | `200 OK`, then `404 Not Found` | Pass |
-| 13 | `GET /api/applications/stats` (populated DB) | `200 OK`, total `5` (1 per status) | Pass |
-| 14 | Malformed JSON body on `POST` | `400 Bad Request` | Pass |
-| 15 | Unknown route | `404 Not Found` | Pass |
+| # | Test Case | Expected Result | Status |
+|---|---|---|---|
+| 1 | GET `/api/health` | 200 OK | Pass |
+| 2 | GET `/api/applications/stats` with empty database | All counts 0 | Pass |
+| 3 | POST with invalid fields | 400 + validation errors | Pass |
+| 4 | Invalid ObjectId for GET, PUT, DELETE | 400 Bad Request | Pass |
+| 5 | Nonexistent valid ObjectId | 404 Not Found | Pass |
+| 6 | POST six records across statuses | 201 Created | Pass |
+| 7 | GET all applications | 200 OK, six records | Pass |
+| 8 | GET application by ID | Correct record returned | Pass |
+| 9 | Dynamic search | Correct filtered results | Pass |
+| 10 | Status filtering | Correct results and invalid filter rejection | Pass |
+| 11 | PUT application | Updated fields persisted | Pass |
+| 12 | DELETE application | Deleted record returns 404 on subsequent GET | Pass |
+| 13 | GET dashboard statistics | Correct status counts | Pass |
+| 14 | Malformed JSON request | 400 Bad Request | Pass |
+| 15 | Unknown API route | 404 Not Found | Pass |
 
-MongoDB collection verification via `mongosh` confirmed the collection name is `applications` and documents store `_id`, `companyName`, `jobRole`, `location`, `applicationDate`, `status`, `jobDescription`, `jobUrl`, `notes`, `createdAt`, and `updatedAt`.
+MongoDB collection verification confirmed that application documents store the expected fields, including `_id`, `companyName`, `jobRole`, `location`, `applicationDate`, `status`, `jobDescription`, `jobUrl`, `notes`, `createdAt`, and `updatedAt`.
 
 ### End-to-End Frontend UI Verification
 
-Tested in a real browser (`1280×800`) against the live Express backend and MongoDB database with **0 console errors** and **0 failed network requests**:
+The application was tested in a real browser at `1280 × 800` resolution against the Express backend and MongoDB database.
 
-1. Dashboard loads all 6 dynamic stats, pipeline breakdown bar, and 5 recent applications.
-2. Applications page renders all records with search bar and status filter dropdown.
-3. Dynamic search matches company names (`Razorpay`), shows empty search state (`NoSuchCompanyXYZ`), and resets cleanly.
-4. Status dropdown filters accurately (`Interview Scheduled`) and restores all rows (`All Applications`).
-5. Add Application form validates empty required fields inline; sidebar highlights only `Add Application`.
-6. Creating `Postman Labs` persists to MongoDB, triggers success toast, and increments table count to 6.
-7. Detail modal displays all saved fields including clickable job URL, description, and notes.
-8. Editing `Postman Labs` updates status to `Interview Scheduled` and appends notes in MongoDB.
-9. Deleting `Postman Labs` prompts confirmation modal, deletes from MongoDB on confirm, and restores count to 5.
-10. Returning to Dashboard reflects restored live MongoDB statistics (`Total = 5`, 1 per status).
+**Verification Results:**
+- Zero console errors.
+- Zero failed network requests.
+- All major frontend workflows tested successfully.
+
+The following scenarios were verified:
+
+1. Dashboard loads all six dynamic statistics and recent applications.
+2. Applications page displays records with search and status filtering.
+3. Dynamic search correctly matches company names and handles empty results.
+4. Status filtering works correctly and resets to all applications.
+5. Add Application form displays inline validation messages.
+6. New applications are saved successfully to MongoDB.
+7. Application details modal displays all saved information.
+8. Editing an application updates the database successfully.
+9. Delete confirmation modal prevents accidental deletion.
+10. Dashboard statistics update after application deletion.
 
 ---
 
 ## Known Limitations
 
-- **Single-user workspace**: Intentionally omits user authentication/accounts to stay focused on core MERN CRUD, search, filtering, and aggregation workflows.
-- **No pagination yet**: All matching applications are returned in one table. For very large datasets (hundreds/thousands of applications), server-side pagination (`?page=&limit=`) would be the next natural improvement.
-- **No file attachments**: Resumes and cover letters are not uploaded; users can store links or notes instead.
-- **No automated test runner configured**: Verification was performed via Node HTTP test script and end-to-end browser testing rather than Jest/Supertest or Playwright suites.
+- **Single-user workspace:** Authentication and multiple user accounts are not implemented.
+- **No pagination:** All matching application records are currently returned in one table. Server-side pagination can be added as a future improvement.
+- **No file attachments:** Resume and cover letter uploads are not supported. Users can store relevant links or notes instead.
+- **No automated test runner:** Backend verification was performed using a Node.js HTTP test script and frontend end-to-end browser testing instead of Jest, Supertest, or Playwright test suites.
 
 ---
 
 ## Code0 AI Development Experience
 
-| # | Development Activity | What Code0 Helped With | What I Independently Verified | Final Outcome |
-| --- | --- | --- | --- | --- |
-| 1 | Backend Input Validation Review | Prompted Code0 to review `backend/middleware/validateApplication.js` for edge cases and triggered its Security Reviewer agent. | Manually checked `validateApplication.js` validation rules and tested the API locally on `http://localhost:5000` with MongoDB Atlas. | Confirmed validation blocks bad requests and saves valid entries to `test.applications`. |
-#   J o b _ T r a c k e r  
- 
+Code0, a VS Code AI development extension, was used as a development assistance tool during the project.
+
+| # | Development Activity | What Code0 Helped With | Independent Verification | Final Outcome |
+|---|---|---|---|---|
+| 1 | Backend Input Validation Review | Reviewed `backend/middleware/validateApplication.js` for potential edge cases and triggered its Security Reviewer agent. | Manually reviewed validation rules and tested API requests locally against MongoDB Atlas. | Confirmed that invalid requests are blocked and valid application records are saved successfully. |
+
+---
+
+## Future Enhancements
+
+The following features can be considered for future versions:
+
+- User authentication and authorization.
+- Resume and cover letter attachments.
+- Server-side pagination.
+- Interview reminders and notifications.
+- Export application records to CSV or Excel.
+- Advanced dashboard analytics.
+
+---
+
+**Built with the MERN Stack – MongoDB, Express.js, React.js, and Node.js.**

@@ -453,23 +453,8 @@ http://localhost:5173
 
 ## 12. Screenshots
 
-### Live Application Dashboard
-
-<!-- Add your dashboard screenshot here -->
-
-### Applications Management
-
-<!-- Add your applications page screenshot here -->
-
-### Add Job Application
-
-<!-- Add your application form screenshot here -->
-
-### Application Details
-
-<!-- Add your application details screenshot here -->
-
-*Replace the placeholders with actual screenshots from the application.*
+![Uploading image.png…]()
+*
 
 ## 13. Testing Information
 
